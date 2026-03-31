@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ideallaav Advertising — We Grow Your Brand Digitally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+Devanagari:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#AC2B12; --red-glow:rgba(172,43,18,.35); --orange:#FC8F02;
+  --orange-lt:rgba(252,143,2,.12); --ink:#0D0705; --ink2:#160B07;
+  --ink3:#1F1009; --ash:rgba(255,255,255,.06); --muted:rgba(255,255,255,.45);
+  --white:#FFFFFF; --cream:#FDF6EE;
+  --trans:0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* Light theme variables */
+[data-theme="light"] {
+  --red:#AC2B12; --red-glow:rgba(172,43,18,.12); --orange:#FC8F02;
+  --orange-lt:rgba(252,143,2,.06); --ink:#FFFFFF; --ink2:#FAFAFA;
+  --ink3:#F5F5F5; --ash:rgba(0,0,0,.04); --muted:rgba(0,0,0,.55);
+  --white:#1A1A1A; --cream:#FDF6EE;
+  --trans:0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;transition:background-color var(--trans), color var(--trans);}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;transition:background-color var(--trans), color var(--trans);}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px;}
+body::before{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;}
+
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:72px;background:rgba(13,7,5,.75);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(172,43,18,.15);transition:height var(--trans),background var(--trans);}
+nav.scrolled{height:60px;background:rgba(13,7,5,.97);}
+[data-theme="light"] nav{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(172,43,18,.1);}
+[data-theme="light"] nav.scrolled{background:rgba(255,255,255,.98);}
+[data-theme="light"] .nav-logo{color:var(--ink);}
+[data-theme="light"] .li{color:var(--ink);}
+[data-theme="light"] .ll{color:var(--orange);}
+[data-theme="light"] .ls{color:var(--muted);}
+.nav-logo{display:flex;align-items:baseline;gap:1px;text-decoration:none;user-select:none;}
+.li{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:var(--white);letter-spacing:-1px;}
+.ll{font-family:'Noto Sans Devanagari',sans-serif;font-weight:900;font-size:26px;color:var(--orange);}
+.ls{font-size:8px;font-weight:500;letter-spacing:4px;color:var(--muted);text-transform:uppercase;display:block;margin-top:-4px;}
+[data-theme="light"] .ls{color:var(--muted);}
+.nav-ul{display:flex;align-items:center;gap:36px;list-style:none;}
+.nav-ul a{font-family:'Syne',sans-serif;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;position:relative;}
+.nav-ul a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--orange);transition:width .3s;}
+.nav-ul a:hover{color:var(--white);}
+[data-theme="light"] .nav-ul a{color:var(--ink);}
+[data-theme="light"] .nav-ul a:hover{color:var(--ink);}
+.nav-ul a:hover::after{width:100%;}
+.nav-cta{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--orange);padding:11px 28px;border-radius:2px;transition:all .3s;white-space:nowrap;}
+.nav-cta:hover{background:var(--white);transform:translateY(-1px);box-shadow:0 8px 24px rgba(252,143,2,.3);}
+.hbg{display:none;flex-direction:column;gap:6px;cursor:pointer;padding:4px;}
+.hbg span{display:block;width:24px;height:1.5px;background:var(--white);transition:all .3s;border-radius:2px;}
+[data-theme="light"] .hbg span{background:var(--ink);}
+
+/* Theme Toggle */
+.theme-toggle{position:relative;width:48px;height:24px;background:var(--ink2);border-radius:12px;border:1px solid rgba(172,43,18,.2);cursor:pointer;margin-left:24px;transition:all .3s;}
+.theme-toggle::before{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:var(--orange);border-radius:50%;transition:transform .3s;}
+[data-theme="light"] .theme-toggle::before{transform:translateX(24px);}
+.theme-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;transition:opacity .3s;}
+.theme-icon.sun{left:4px;color:var(--ink);}
+.theme-icon.moon{right:4px;color:var(--white);}
+[data-theme="light"] .theme-icon.sun{opacity:0;}
+[data-theme="light"] .theme-icon.moon{opacity:1;}
+.theme-icon.sun{opacity:1;}
+.theme-icon.moon{opacity:0;}
+
+/* Additional light theme overrides */
+[data-theme="light"] .h1 .outline{-webkit-text-stroke:1.5px rgba(13,7,5,.2);color:transparent;}
+[data-theme="light"] .btn-ghost{border-color:rgba(13,7,5,.2);color:var(--ink);}
+[data-theme="light"] .btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+[data-theme="light"] .sa{border-color:rgba(13,7,5,.2);}
+[data-theme="light"] .povl{background:linear-gradient(to top,rgba(255,255,255,.9) 0%,transparent 60%);}
+[data-theme="light"] .tquote{color:rgba(13,7,5,.75);}
+[data-theme="light"] .abimg::before{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.03) 0px,rgba(0,0,0,.03) 1px,transparent 1px,transparent 10px);}
+[data-theme="light"] .ablbig .ali{color:rgba(13,7,5,.9);}
+[data-theme="light"] .ablbig .als{color:rgba(13,7,5,.4);}
+[data-theme="light"] .abstory{color:rgba(13,7,5,.8);}
+[data-theme="light"] .pfeat li{color:rgba(13,7,5,.7);border-bottom:1px solid rgba(13,7,5,.05);}
+[data-theme="light"] .btovl{background:linear-gradient(135deg,rgba(172,43,18,.3),rgba(0,0,0,.2));}
+[data-theme="light"] .hgrid{background-image:linear-gradient(rgba(0,0,0,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.02) 1px,transparent 1px);}
+[data-theme="light"] body::before{opacity:.01;}
+
+/* MOBILE MENU */
+#mmenu{display:none;position:fixed;inset:0;z-index:999;background:rgba(13,7,5,.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+#mmenu.open{display:flex;}
+#mmenu a{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:-1px;transition:color .2s;}
+#mmenu a:hover{color:var(--orange);}
+[data-theme="light"] #mmenu a{color:var(--ink);}
+.mm-x{position:absolute;top:28px;right:28px;font-size:28px;color:var(--muted);cursor:pointer;background:none;border:none;color:var(--white);}
+[data-theme="light"] .mm-x{color:var(--ink);}
+
+/* HERO */
+#home{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 56px 60px;position:relative;overflow:hidden;}
+.orb1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(172,43,18,.3) 0%,transparent 70%);right:-100px;top:50%;transform:translateY(-50%);pointer-events:none;animation:floatOrb 8s ease-in-out infinite;}
+.orb2{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(252,143,2,.15) 0%,transparent 70%);left:10%;top:15%;pointer-events:none;animation:floatOrb 12s ease-in-out infinite reverse;}
+@keyframes floatOrb{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(calc(-50% - 30px)) scale(1.08)}}
+.hgrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 100%);}
+.hero-l{position:relative;z-index:2;}
+.htag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:32px;opacity:0;animation:revUp .8s .3s forwards;}
+.htag-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:blink 2s infinite;}
+.htag-line{width:40px;height:1px;background:var(--orange);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,6.5vw,96px);line-height:1;letter-spacing:-3px;margin-bottom:28px;opacity:0;animation:revUp .9s .5s forwards;}
+.h1 em{font-style:normal;color:var(--orange);}
+.h1 .outline{-webkit-text-stroke:1.5px rgba(255,255,255,.3);color:transparent;}
+.hdesc{font-size:17px;font-weight:300;color:var(--muted);line-height:1.75;max-width:420px;margin-bottom:44px;opacity:0;animation:revUp .9s .7s forwards;}
+.hbtns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:revUp .9s .9s forwards;}
+.btn-fill{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;background:var(--orange);color:var(--ink);padding:16px 36px;border-radius:2px;transition:all .3s;display:inline-block;border:none;cursor:pointer;}
+.btn-fill:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(252,143,2,.35);background:var(--white);}
+.btn-ghost{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.2);color:var(--white);padding:16px 36px;border-radius:2px;transition:all .3s;display:inline-flex;align-items:center;gap:10px;}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-3px);}
+.hero-r{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;opacity:0;animation:revLeft 1s .6s forwards;}
+.hvis{position:relative;width:380px;height:480px;}
+.hv-main{position:absolute;inset:0;background:linear-gradient(135deg,var(--ink3),var(--ink2));border:1px solid rgba(172,43,18,.3);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:36px;}
+.hv-main::before{content:'IDEALLAAV';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Syne',sans-serif;font-size:70px;font-weight:800;color:rgba(172,43,18,.12);letter-spacing:-3px;white-space:nowrap;pointer-events:none;}
+.hv-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.hv-big{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1.2;}
+.hv-bar{width:48px;height:3px;background:var(--orange);margin-top:16px;border-radius:2px;}
+.hf1{position:absolute;top:-20px;right:-24px;background:var(--orange);color:var(--ink);padding:20px 24px;border-radius:4px;font-family:'Syne',sans-serif;animation:hcard 4s ease-in-out infinite;}
+.hf2{position:absolute;bottom:40px;left:-32px;background:var(--ink2);border:1px solid rgba(172,43,18,.4);padding:20px 24px;border-radius:4px;font-family:'Syne',sans-serif;animation:hcard 4s 2s ease-in-out infinite;}
+.hf2 .fn{color:var(--orange);}
+.hf2 .fl{color:var(--muted);}
+.fn{font-size:36px;font-weight:800;line-height:1;}
+.fl{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(13,7,5,.7);}
+@keyframes hcard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hscroll{position:absolute;bottom:40px;left:56px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:0;animation:revUp .9s 1.4s forwards;}
+.sa{width:26px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:20px;display:flex;justify-content:center;padding-top:8px;}
+.sd{width:4px;height:8px;background:var(--orange);border-radius:2px;animation:sdot 2s infinite;}
+@keyframes sdot{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes revUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes revLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* TICKER */
+.ticker{background:var(--orange);padding:14px 0;overflow:hidden;}
+.ti{display:flex;width:max-content;animation:tick 30s linear infinite;}
+.titem{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:2px;padding:0 48px;white-space:nowrap;display:flex;align-items:center;gap:16px;}
+.titem::after{content:'✦';font-size:10px;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:120px 56px;}
+.lrow{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.slabel{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--orange);}
+.sline{flex:1;height:1px;background:linear-gradient(90deg,rgba(172,43,18,.5),transparent);}
+.stitle{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,5vw,68px);line-height:1.05;letter-spacing:-2px;margin-bottom:20px;}
+.stitle em{font-style:normal;color:var(--orange);}
+.sbody{font-size:17px;font-weight:300;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:64px;}
+
+/* WHY */
+#why{background:var(--ink2);position:relative;overflow:hidden;}
+#why::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(172,43,18,.12),transparent 70%);pointer-events:none;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(172,43,18,.15);border:1px solid rgba(172,43,18,.15);}
+.wcard{background:var(--ink2);padding:48px 36px;transition:background var(--trans);cursor:default;}
+.wcard:hover{background:rgba(172,43,18,.1);}
+.wnum{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(172,43,18,.5);margin-bottom:32px;}
+.wicon{font-size:32px;margin-bottom:20px;display:block;transition:transform .4s;}
+.wcard:hover .wicon{transform:scale(1.15) rotate(-5deg);}
+.wtitle{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:12px;line-height:1.3;}
+.wbody{font-size:14px;color:var(--muted);line-height:1.75;}
+
+/* SERVICES */
+#services{background:var(--ink);position:relative;overflow:hidden;}
+#services::before{content:'';position:absolute;top:-100px;left:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(252,143,2,.08) 0%,transparent 70%);pointer-events:none;animation:floatService 15s ease-in-out infinite;}
+#services::after{content:'';position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(172,43,18,.06) 0%,transparent 70%);pointer-events:none;animation:floatService 20s ease-in-out infinite reverse;}
+@keyframes floatService{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.1)}}
+.svclayout{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;position:relative;z-index:1;}
+.svcleft{position:sticky;top:100px;}
+.svcnav{display:flex;flex-direction:column;gap:4px;margin-top:40px;background:var(--ink2);padding:24px;border-radius:8px;border:1px solid rgba(172,43,18,.1);box-shadow:0 10px 30px rgba(0,0,0,.2);}
+.sni{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:16px 24px;color:var(--muted);cursor:pointer;border-left:3px solid transparent;transition:all .4s cubic-bezier(0.16,1,0.3,1);user-select:none;position:relative;border-radius:4px;}
+.sni::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,transparent,rgba(252,143,2,.03),transparent);opacity:0;transition:opacity .4s;border-radius:4px;}
+.sni.active,.sni:hover{color:var(--orange);border-left-color:var(--orange);background:rgba(252,143,2,.08);transform:translateX(4px);}
+.sni.active::before,.sni:hover::before{opacity:1;}
+.svcright{display:flex;flex-direction:column;gap:2px;position:relative;}
+.scard{background:linear-gradient(135deg,var(--ink2) 0%,rgba(22,22,22,.8) 100%);border:1px solid rgba(172,43,18,.15);padding:48px;display:flex;gap:36px;align-items:flex-start;transition:all .6s cubic-bezier(0.16,1,0.3,1);cursor:pointer;position:relative;overflow:hidden;transform:translateZ(0);border-radius:8px;}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(252,143,2,0) 0%,rgba(252,143,2,0.08) 100%);opacity:0;transition:opacity .6s;z-index:1;border-radius:8px;}
+.scard::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--orange),var(--red));transform:scaleY(0);transition:transform .6s cubic-bezier(0.16,1,0.3,1);transform-origin:bottom;z-index:2;border-radius:2px;}
+.scard:hover{background:linear-gradient(135deg,rgba(172,43,18,.12) 0%,rgba(22,22,22,.95) 100%);border-color:var(--orange);transform:translateX(16px) translateY(-8px) scale(1.02);box-shadow:0 25px 50px rgba(172,43,18,.25);}
+.scard:hover::before{opacity:1;}
+.scard:hover::after{transform:scaleY(1);height:120%;}
+.scard:hover .sno{color:var(--orange);transform:translateY(-4px) scale(1.1);}
+.scard:hover .sico{transform:scale(1.3) rotate(-12deg) translateX(4px);filter:drop-shadow(0 12px 24px rgba(252,143,2,.4));}
+.scard:hover .scont h3{color:var(--orange);transform:translateY(-4px);letter-spacing:.5px;}
+.scard:hover .scont p{color:var(--white);transform:translateY(-2px);}
+.scard:hover .stag{background:linear-gradient(135deg,var(--orange),var(--red));color:var(--ink);transform:scale(1.08);box-shadow:0 4px 12px rgba(252,143,2,.3);}
+.sno{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:rgba(172,43,18,.5);letter-spacing:2px;min-width:40px;margin-top:4px;}
+.sico{font-size:28px;min-width:40px;text-align:center;}
+.scont h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:10px;letter-spacing:-.5px;}
+.scont p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+.stags{display:flex;flex-wrap:wrap;gap:8px;}
+.stag{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(172,43,18,.3);color:rgba(252,143,2,.7);padding:5px 14px;border-radius:2px;}
+
+/* ABOUT */
+#about{background:var(--ink2);position:relative;overflow:hidden;}
+.ablayout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.abvw{position:relative;}
+.abimg{width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,var(--red) 0%,var(--ink3) 100%);border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.abimg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.03) 0px,rgba(255,255,255,.03) 1px,transparent 1px,transparent 10px);}
+.ablbig{text-align:center;position:relative;z-index:2;}
+.ablbig .ali{font-family:'Syne',sans-serif;font-weight:800;font-size:64px;color:rgba(255,255,255,.9);letter-spacing:-3px;}
+.ablbig .all{font-family:'Noto Sans Devanagari',sans-serif;font-weight:900;font-size:64px;color:var(--orange);}
+.ablbig .als{display:block;font-size:11px;letter-spacing:5px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:8px;}
+.abfc{position:absolute;bottom:-28px;right:-28px;background:var(--orange);padding:28px 32px;border-radius:4px;font-family:'Syne',sans-serif;}
+.afn{font-size:44px;font-weight:800;color:var(--ink);line-height:1;}
+.aft{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink);opacity:.6;}
+.abstory{font-size:20px;font-weight:300;color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:36px;font-style:italic;border-left:3px solid var(--orange);padding-left:24px;}
+.abstory strong{font-style:normal;font-weight:700;color:var(--orange);}
+.abpara{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:48px;}
+.mvduo{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:48px;}
+.mvb{background:var(--ink);padding:32px;border:1px solid rgba(172,43,18,.15);}
+.mvb label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:12px;}
+.mvb p{font-size:15px;color:var(--muted);line-height:1.7;}
+.abstats{display:flex;gap:40px;flex-wrap:wrap;}
+.asti .asn{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--white);line-height:1;}
+.asti .asn span{color:var(--orange);}
+.asti .asl{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:1px;}
+
+/* PORTFOLIO */
+#portfolio{background:var(--ink);}
+.pintro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:24px;}
+.pmosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,280px);gap:3px;}
+.pitem{background:var(--ink2);border:1px solid rgba(172,43,18,.15);position:relative;overflow:hidden;cursor:pointer;transition:all .4s;}
+.pitem:nth-child(1){grid-column:1/6;grid-row:1/2;}
+.pitem:nth-child(2){grid-column:6/9;grid-row:1/2;}
+.pitem:nth-child(3){grid-column:9/13;grid-row:1/2;}
+.pitem:nth-child(4){grid-column:1/5;grid-row:2/3;}
+.pitem:nth-child(5){grid-column:5/9;grid-row:2/3;}
+.pitem:nth-child(6){grid-column:9/13;grid-row:2/3;}
+.pbg{position:absolute;inset:0;font-family:'Syne',sans-serif;font-weight:800;font-size:80px;letter-spacing:-4px;display:flex;align-items:center;justify-content:center;transition:all .5s;opacity:.08;}
+.pitem:hover .pbg{opacity:.15;transform:scale(1.08);}
+.pitem:hover{border-color:rgba(172,43,18,.4);}
+.povl{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,7,5,.9) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
+.pcat{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;}
+.pname{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px;line-height:1.2;}
+.pres{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:var(--ink);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:2px;transform:translateY(10px);opacity:0;transition:all .3s;}
+.pitem:hover .pres{transform:translateY(0);opacity:1;}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--ink2);position:relative;overflow:hidden;}
+#testimonials::after{content:'"';font-family:Georgia,serif;font-size:600px;line-height:.8;color:rgba(172,43,18,.04);position:absolute;right:-60px;top:-80px;pointer-events:none;user-select:none;}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.tcard{background:var(--ink);padding:48px 40px;border:1px solid rgba(172,43,18,.15);transition:all .4s;position:relative;}
+.tcard:hover{background:rgba(172,43,18,.07);border-color:rgba(172,43,18,.35);transform:translateY(-6px);}
+.trating{display:flex;gap:4px;margin-bottom:28px;}
+.trating span{font-size:14px;color:var(--orange);}
+.tquote{font-size:16px;font-weight:300;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:36px;font-style:italic;}
+.tdiv{width:32px;height:1px;background:var(--orange);margin-bottom:24px;}
+.tauth{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+.trole{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* PRICING */
+#pricing{background:var(--ink);}
+.pcintro{text-align:center;margin-bottom:72px;}
+.pcintro .sbody{margin:0 auto;}
+.pcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;position:relative;}
+.pccard{background:var(--ink2);border:1px solid rgba(172,43,18,.15);padding:56px 44px;position:relative;overflow:hidden;transition:all .4s;}
+.pccard:hover:not(.feat){transform:translateY(-8px);border-color:rgba(172,43,18,.4);}
+.pccard.feat{background:var(--red);border-color:var(--red);transform:scale(1.04) translateY(-8px);box-shadow:0 40px 80px rgba(172,43,18,.4);z-index:2;}
+.pccard.feat::before{content:'MOST POPULAR';position:absolute;top:24px;right:-32px;background:var(--orange);color:var(--ink);font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;padding:7px 48px;transform:rotate(35deg);}
+.ptier{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:24px;}
+.ppw{margin-bottom:12px;}
+.pcur{font-size:24px;font-weight:500;color:var(--muted);vertical-align:top;margin-top:12px;display:inline-block;}
+.pamt{font-family:'Syne',sans-serif;font-size:64px;font-weight:800;letter-spacing:-3px;line-height:1;}
+.pper{font-size:14px;color:var(--muted);margin-bottom:36px;}
+.pdiv{height:1px;background:rgba(255,255,255,.08);margin-bottom:32px;}
+.pfeat{list-style:none;margin-bottom:44px;}
+.pfeat li{font-size:15px;color:rgba(255,255,255,.7);padding:10px 0;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.05);}
+.pfeat li::before{content:'✓';color:var(--orange);font-weight:700;font-size:13px;flex-shrink:0;margin-top:1px;}
+
+/* BLOG */
+#blog{background:var(--ink2);}
+.bgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px;}
+.bcard{background:var(--ink);border:1px solid rgba(172,43,18,.12);overflow:hidden;cursor:pointer;transition:all .4s;}
+.bcard:hover{transform:translateY(-6px);border-color:rgba(172,43,18,.4);}
+.bthumb{height:220px;position:relative;overflow:hidden;background:var(--ink3);display:flex;align-items:center;justify-content:center;}
+.bcard:first-child .bthumb{height:300px;}
+.bico{font-size:56px;opacity:.3;transition:all .4s;}
+.bcard:hover .bico{opacity:.5;transform:scale(1.1);}
+.btovl{position:absolute;inset:0;background:linear-gradient(135deg,rgba(172,43,18,.4),rgba(0,0,0,.5));transition:opacity .4s;}
+.bbody{padding:32px;}
+.bcat{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+.btitle{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;line-height:1.4;margin-bottom:16px;}
+.bcard:first-child .btitle{font-size:22px;}
+.bmeta{font-size:12px;color:var(--muted);letter-spacing:1px;display:flex;gap:16px;}
+
+/* CONTACT */
+#contact{background:var(--ink);}
+.clayout{display:grid;grid-template-columns:1fr 1.2fr;gap:100px;}
+.ctline{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:24px;}
+.ctline em{font-style:normal;color:var(--orange);}
+.csub{font-size:17px;color:var(--muted);line-height:1.8;margin-bottom:56px;}
+.citems{display:flex;flex-direction:column;gap:28px;}
+.ci{display:flex;gap:20px;align-items:flex-start;}
+.cicon{width:48px;height:48px;flex-shrink:0;background:rgba(172,43,18,.2);border:1px solid rgba(172,43,18,.35);display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:2px;transition:all .3s;}
+.ci:hover .cicon{background:var(--orange);}
+.clbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-family:'Syne',sans-serif;}
+.cval{font-size:16px;font-weight:500;color:var(--white);}
+.cfwrap{background:var(--ink2);border:1px solid rgba(172,43,18,.2);padding:52px 48px;}
+.cftit{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;margin-bottom:36px;}
+.cf{display:flex;flex-direction:column;gap:20px;}
+.cfrow{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.cfg{display:flex;flex-direction:column;gap:8px;}
+.cfg label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-family:'Syne',sans-serif;}
+.cfg input,.cfg textarea,.cfg select{background:var(--ink);border:1px solid rgba(172,43,18,.25);color:var(--white);padding:15px 18px;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;border-radius:2px;transition:border-color .3s,background .3s;resize:vertical;}
+.cfg input:focus,.cfg textarea:focus,.cfg select:focus{border-color:var(--orange);background:rgba(252,143,2,.04);}
+.cfg textarea{min-height:130px;}
+.cfg select option{background:var(--ink2);}
+.cfsucc{display:none;text-align:center;padding:60px 20px;}
+.cfsucc .ck{font-size:60px;margin-bottom:20px;display:block;}
+.cfsucc h3{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:10px;}
+.cfsucc p{color:var(--muted);font-size:16px;}
+
+/* FOOTER */
+footer{background:#080402;border-top:1px solid rgba(172,43,18,.2);padding:80px 56px 36px;}
+[data-theme="light"] footer{background:var(--ink2);border-top:1px solid rgba(172,43,18,.1);}
+.ftop{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:80px;margin-bottom:72px;}
+.fbdesc{font-size:15px;color:var(--muted);line-height:1.8;margin:20px 0 32px;max-width:300px;}
+.fsoc{display:flex;gap:10px;}
+.fsl{width:40px;height:40px;border:1px solid rgba(172,43,18,.3);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;border-radius:2px;transition:all .3s;font-family:'Syne',sans-serif;}
+.fsl:hover{background:var(--orange);color:var(--ink);border-color:var(--orange);}
+.fcol h5{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:24px;}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.fcol a{font-size:15px;color:var(--muted);text-decoration:none;transition:color .2s;}
+.fcol a:hover{color:var(--white);}
+[data-theme="light"] .fcol a:hover{color:var(--ink);}
+.fbot{border-top:1px solid rgba(255,255,255,.05);padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+[data-theme="light"] .fbot{border-top:1px solid rgba(13,7,5,.1);}
+.fbot p{font-size:13px;color:rgba(255,255,255,.25);}
+[data-theme="light"] .fbot p{color:rgba(13,7,5,.5);}
+.fbot span{color:var(--orange);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease;}
+.rev.in{opacity:1;transform:translateY(0);}
+.revl{opacity:0;transform:translateX(-36px);transition:opacity .8s ease,transform .8s ease;}
+.revl.in{opacity:1;transform:translateX(0);}
+.revr{opacity:0;transform:translateX(36px);transition:opacity .8s ease,transform .8s ease;}
+.revr.in{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #home{grid-template-columns:1fr;padding:110px 24px 80px;gap:60px;}
+  .hero-r{display:none;}
+  .hscroll{left:24px;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .svclayout{grid-template-columns:1fr;}
+  .svcleft{position:static;}
+  .svcnav{display:none;}
+  .ablayout{grid-template-columns:1fr;gap:60px;}
+  .abfc{right:0;bottom:-20px;}
+  .pmosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+  .pitem{grid-column:auto!important;grid-row:auto!important;min-height:220px;}
+  .tgrid{grid-template-columns:1fr;}
+  .pcgrid{grid-template-columns:1fr;}
+  .pccard.feat{transform:none;}
+  .bgrid{grid-template-columns:1fr;}
+  .clayout{grid-template-columns:1fr;gap:60px;}
+  .ftop{grid-template-columns:1fr 1fr;gap:40px;}
+  section{padding:80px 24px;}
+  nav{padding:0 24px;}
+  .nav-ul,.nav-cta{display:none;}
+  .hbg{display:flex;}
+  .fbot{flex-direction:column;gap:12px;text-align:center;}
+  .cfrow{grid-template-columns:1fr;}
+  .abstats{flex-wrap:wrap;gap:24px;}
+}
+</style>
+</head>
+<body>
+
+
+<!-- MOBILE MENU -->
+<div id="mmenu">
+  <button class="mm-x" onclick="cMM()">✕</button>
+  <a href="#home" onclick="cMM()">Home</a>
+  <a href="#services" onclick="cMM()">Services</a>
+  <a href="#about" onclick="cMM()">About</a>
+  <a href="#portfolio" onclick="cMM()">Work</a>
+  <a href="#pricing" onclick="cMM()">Pricing</a>
+  <a href="#contact" onclick="cMM()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">
+    <div><span class="li">idea</span><span class="ll">लाव</span><span class="ls">Advertising</span></div>
+  </a>
+  <ul class="nav-ul">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span class="theme-icon sun">☀️</span>
+      <span class="theme-icon moon">🌙</span>
+    </div>
+    <a href="#contact" class="nav-cta">Get Started →</a>
+  </div>
+  <div class="hbg" onclick="oMM()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div class="orb1"></div><div class="orb2"></div><div class="hgrid"></div>
+  <div class="hero-l">
+    <div class="htag"><span class="htag-dot"></span><span class="htag-line"></span>Pune's Premier Ad Agency</div>
+    <h1 class="h1">We Grow<br>Your <em>Brand</em><br><span class="outline">Digitally.</span></h1>
+    <p class="hdesc">Ideallaav Advertising helps businesses scale with powerful social media, creative design &amp; performance marketing that generates real, measurable results.</p>
+    <div class="hbtns">
+      <a href="#contact" class="btn-fill">Get Free Consultation</a>
+      <a href="#portfolio" class="btn-ghost">View Our Work →</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hvis">
+      <div class="hv-main">
+        <div class="hv-tag">Creative Agency · Est. 2024</div>
+        <div class="hv-big">Born from a spark.<br>Built for the bold.</div>
+        <div class="hv-bar"></div>
+      </div>
+      <div class="hf1"><div class="fn">200+</div><div class="fl">Projects Done</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ti">
+    <span class="titem">Social Media Marketing</span><span class="titem">Graphic Design</span><span class="titem">Paid Advertising</span><span class="titem">Video Editing &amp; Reels</span><span class="titem">Brand Identity</span><span class="titem">Content Creation</span><span class="titem">Real Estate Marketing</span><span class="titem">Startup Branding</span>
+    <span class="titem">Social Media Marketing</span><span class="titem">Graphic Design</span><span class="titem">Paid Advertising</span><span class="titem">Video Editing &amp; Reels</span><span class="titem">Brand Identity</span><span class="titem">Content Creation</span><span class="titem">Real Estate Marketing</span><span class="titem">Startup Branding</span>
+  </div>
+</div>
+
+<!-- ═══ WHY ═══ -->
+<section id="why">
+  <div class="lrow rev"><span class="slabel">Why Ideallaav</span><span class="sline"></span></div>
+  <h2 class="stitle rev d1">Built Different. <em>Built for Bold.</em></h2>
+  <p class="sbody rev d2">We don't just create posts — we create impact. Every campaign is crafted with purpose, data, and storytelling that connects with real people.</p>
+  <div class="why-grid">
+    <div class="wcard rev d1"><div class="wnum">01</div><span class="wicon">🎯</span><div class="wtitle">Creative &amp; Result-Driven Strategy</div><div class="wbody">Bold ideas fused with data-backed execution. We make your brand impossible to ignore.</div></div>
+    <div class="wcard rev d2"><div class="wnum">02</div><span class="wicon">📈</span><div class="wtitle">Real Business Growth</div><div class="wbody">Leads, sales, and visibility — not vanity metrics. Your ROI is our report card every month.</div></div>
+    <div class="wcard rev d3"><div class="wnum">03</div><span class="wicon">🏭</span><div class="wtitle">Industry-Specific Experience</div><div class="wbody">From real estate to retail, we understand your market and speak your customer's language.</div></div>
+    <div class="wcard rev d4"><div class="wnum">04</div><span class="wicon">💡</span><div class="wtitle">Affordable Packages</div><div class="wbody">Premium-quality marketing at startup-friendly prices. Big agency thinking, lean pricing.</div></div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="svclayout">
+    <div class="svcleft">
+      <div class="lrow rev"><span class="slabel">What We Do</span><span class="sline"></span></div>
+      <h2 class="stitle rev d1" style="font-size:clamp(32px,3.5vw,52px)">Our <em>Services</em></h2>
+      <p class="sbody rev d2" style="margin-bottom:32px">Your Growth is Our Mission — end-to-end digital solutions for every business stage.</p>
+      <div class="svcnav">
+        <div class="sni active">📱 Social Media</div>
+        <div class="sni">🎨 Graphic Design</div>
+        <div class="sni">📢 Paid Ads</div>
+        <div class="sni">🎥 Video &amp; Reels</div>
+        <div class="sni">🏷️ Branding</div>
+      </div>
+    </div>
+    <div class="svcright">
+      <div class="scard rev d1"><div class="sno">01</div><div class="sico">📱</div><div class="scont"><h3>Social Media Management</h3><p>We manage your platforms with engaging content strategies that build real communities and consistent growth for your brand across all channels.</p><div class="stags"><span class="stag">Post Creation</span><span class="stag">Content Planning</span><span class="stag">Engagement</span><span class="stag">Growth Strategy</span></div></div></div>
+      <div class="scard rev d2"><div class="sno">02</div><div class="sico">🎨</div><div class="scont"><h3>Graphic Design</h3><p>Eye-catching, professional designs that represent your brand powerfully across every digital and physical touchpoint — from social feeds to billboards.</p><div class="stags"><span class="stag">Social Posts</span><span class="stag">Ad Creatives</span><span class="stag">Brand Designs</span><span class="stag">Print Media</span></div></div></div>
+      <div class="scard rev d3"><div class="sno">03</div><div class="sico">📢</div><div class="scont"><h3>Paid Advertising — Meta &amp; Google</h3><p>High-converting ad campaigns engineered to generate qualified leads and drive actual sales with precise targeting, compelling creatives and weekly optimization.</p><div class="stags"><span class="stag">Meta Ads</span><span class="stag">Google Ads</span><span class="stag">Targeting</span><span class="stag">Reporting</span></div></div></div>
+      <div class="scard rev d1"><div class="sno">04</div><div class="sico">🎥</div><div class="scont"><h3>Video Editing &amp; Reels</h3><p>High-quality reels and videos that stop the scroll, tell your story, and drive massive organic engagement for your brand on every platform.</p><div class="stags"><span class="stag">Reels</span><span class="stag">Short Videos</span><span class="stag">Brand Films</span></div></div></div>
+      <div class="scard rev d2"><div class="sno">05</div><div class="sico">🏷️</div><div class="scont"><h3>Branding &amp; Identity</h3><p>Build a powerful brand from scratch — unique logo, visual identity, color palette, brand guidelines, and everything needed to stand apart from the competition.</p><div class="stags"><span class="stag">Logo Design</span><span class="stag">Brand Guide</span><span class="stag">Full Identity Kit</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="ablayout">
+    <div class="revl">
+      <div class="abvw">
+        <div class="abimg"><div class="ablbig"><span class="ali">idea</span><span class="all">लाव</span><span class="als">Advertising</span></div></div>
+        <div class="abfc"><div class="afn">50+</div><div class="aft">Happy Clients</div></div>
+      </div>
+    </div>
+    <div class="revr">
+      <div class="lrow"><span class="slabel">Our Story</span><span class="sline"></span></div>
+      <h2 class="stitle" style="margin-bottom:28px">We Are <em>Ideallaav</em></h2>
+      <p class="abstory">"It started on a quiet evening in Pune — one restless mind at a tapri over chai, frustrated by bland copy-paste ads. <strong>The soul of storytelling was missing.</strong> That spark became Idea Laav."</p>
+      <p class="abpara">Ideallaav Advertising is a creative digital marketing agency built to help businesses grow with innovative strategies, powerful visuals, and campaigns that actually convert. We work with startups, established businesses, schools, and politicians to craft their digital identity.</p>
+      <div class="mvduo">
+        <div class="mvb"><label>🎯 Mission</label><p>To craft creative, culturally-rooted, high-impact advertising that connects — not just promotes.</p></div>
+        <div class="mvb"><label>👁 Vision</label><p>To become the most trusted digital growth partner for businesses across India.</p></div>
+      </div>
+      <div class="abstats">
+        <div class="asti"><div class="asn">200<span>+</span></div><div class="asl">Projects Completed</div></div>
+        <div class="asti"><div class="asn">50<span>+</span></div><div class="asl">Happy Clients</div></div>
+        <div class="asti"><div class="asn">3<span>×</span></div><div class="asl">Avg Growth</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<section id="portfolio">
+  <div class="pintro rev">
+    <div>
+      <div class="lrow"><span class="slabel">Our Work</span><span class="sline"></span></div>
+      <h2 class="stitle" style="margin-bottom:0">Our Work <em>Speaks</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Start a Project →</a>
+  </div>
+  <div class="pmosaic">
+    <div class="pitem rev d1">
+      <div class="pbg" style="color:var(--red)">REAL<br>ESTATE</div>
+      <img src="https://picsum.photos/seed/realestate/400/280.jpg" alt="Real Estate Marketing" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div class="povl"><div class="pcat">Real Estate Marketing</div><div class="pname">Premium Property Developer, Pune</div><div class="pres">🏆 200+ Leads in 30 Days</div></div>
+    </div>
+    <div class="pitem rev d2">
+      <div class="pbg" style="color:var(--orange)">SOCIAL<br>MEDIA</div>
+      <img src="https://picsum.photos/seed/socialmedia/400/280.jpg" alt="Social Media Growth" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div class="povl"><div class="pcat">Social Media Growth</div><div class="pname">Lifestyle Brand — Instagram</div><div class="pres">🚀 3× Engagement Growth</div></div>
+    </div>
+    <div class="pitem rev d3">
+      <div class="pbg" style="color:var(--red)">BRAND<br>ING</div>
+      <img src="https://picsum.photos/seed/branding/400/280.jpg" alt="Branding & Identity" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div class="povl"><div class="pcat">Branding &amp; Identity</div><div class="pname">Startup Brand Launch</div><div class="pres">✦ Full Identity Kit</div></div>
+    </div>
+    <div class="pitem rev d1">
+      <div class="pbg" style="color:var(--orange)">PAID<br>ADS</div>
+      <img src="https://picsum.photos/seed/paidads/400/280.jpg" alt="Paid Ads — Google" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div class="povl"><div class="pcat">Paid Ads — Google</div><div class="pname">Accounting Firm Lead Gen</div><div class="pres">💰 5× ROAS Achieved</div></div>
+    </div>
+    <div class="pitem rev d2">
+      <div class="pbg" style="color:var(--red)">VIDEO<br>PRODUCTION</div>
+      <img src="https://picsum.photos/seed/video/400/280.jpg" alt="Video Production" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <div class="povl"><div class="pcat">Video &amp; Production</div><div class="pname">Local Business Viral Reels</div><div class="pres">🎥 500K+ Organic Views</div></div>
+    </div>
+    <div class="pitem rev d3" style="background:linear-gradient(135deg,rgba(172,43,18,.3),var(--ink2));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;border-color:rgba(172,43,18,.4)">
+      <div style="font-size:36px">✦</div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;text-align:center;padding:0 24px;line-height:1.3">Your Brand<br>Could Be Here</div>
+      <a href="#contact" class="btn-fill" style="font-size:12px;padding:12px 24px;">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+  <div class="lrow rev"><span class="slabel">Client Love</span><span class="sline"></span></div>
+  <h2 class="stitle rev d1">What Our <em>Clients Say</em></h2>
+  <p class="sbody rev d2">Real results from real businesses. Here's what our clients say about working with Ideallaav.</p>
+  <div class="tgrid">
+    <div class="tcard rev d1"><div class="trating"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tquote">"Ideallaav helped us generate quality leads through social media in ways we never imagined. Our property inquiries tripled in just 45 days. Absolutely recommended for any real estate business!"</p><div class="tdiv"></div><div class="tauth">Rahul Mehta</div><div class="trole">Real Estate Developer · Pune</div></div>
+    <div class="tcard rev d2"><div class="trating"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tquote">"Creative team with a great understanding of business needs. They don't just run ads — they understand the brand soul and build something deeply meaningful for the audience."</p><div class="tdiv"></div><div class="tauth">Priya Sharma</div><div class="trole">Retail Business Owner · Mumbai</div></div>
+    <div class="tcard rev d3"><div class="trating"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p class="tquote">"From our brand identity to paid ads, Ideallaav handled everything seamlessly. Our brand looks premium and quality leads keep coming every single week!"</p><div class="tdiv"></div><div class="tauth">Amit Kulkarni</div><div class="trole">Startup Founder · Nashik</div></div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="pcintro rev">
+    <div class="lrow" style="justify-content:center"><span class="slabel">Investment</span></div>
+    <h2 class="stitle" style="text-align:center">Simple, Transparent <em>Pricing</em></h2>
+    <p class="sbody" style="text-align:center;margin:0 auto">Choose the plan that fits your goals. Every plan includes dedicated support and monthly performance reports.</p>
+  </div>
+  <div class="pcgrid">
+    <div class="pccard rev d1">
+      <div class="ptier">🟢 Starter</div>
+      <div class="ppw"><span class="pcur">₹</span><span class="pamt">9,999</span></div>
+      <div class="pper">per month · For small businesses</div>
+      <div class="pdiv"></div>
+      <ul class="pfeat"><li>12 Creative Posts / Month</li><li>2 Reels / Short Videos</li><li>Basic Graphic Design</li><li>1 Platform Management</li><li>Monthly Performance Report</li><li>Dedicated Support</li></ul>
+      <a href="#contact" class="btn-ghost" style="display:block;text-align:center;">Get Started →</a>
+    </div>
+    <div class="pccard feat rev d2">
+      <div class="ptier">🔵 Growth</div>
+      <div class="ppw"><span class="pcur">₹</span><span class="pamt">19,999</span></div>
+      <div class="pper">per month · For growing businesses</div>
+      <div class="pdiv" style="background:rgba(255,255,255,.15)"></div>
+      <ul class="pfeat"><li>20 Creative Posts / Month</li><li>5 Reels + Video Edits</li><li>Advanced Design + Branding</li><li>Meta &amp; Google Ads Management</li><li>2 Platform Management</li><li>Bi-weekly Reports + Strategy Call</li></ul>
+      <a href="#contact" class="btn-fill" style="display:block;text-align:center;border-radius:2px;">Get Started →</a>
+    </div>
+    <div class="pccard rev d3">
+      <div class="ptier">🟣 Premium</div>
+      <div class="ppw"><span class="pcur">₹</span><span class="pamt">34,999</span></div>
+      <div class="pper">per month · For scaling brands</div>
+      <div class="pdiv"></div>
+      <ul class="pfeat"><li>30 Creative Posts / Month</li><li>10 Reels + Brand Films</li><li>Full Ads Strategy + Branding</li><li>Complete Brand Identity Kit</li><li>All Platforms Management</li><li>Weekly Reports + Priority Call</li></ul>
+      <a href="#contact" class="btn-ghost" style="display:block;text-align:center;">Get Started →</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:32px;color:var(--muted);font-size:15px;">Need something custom? <a href="#contact" style="color:var(--orange);text-decoration:none;font-weight:500;">Let's build your plan →</a></p>
+</section>
+
+<!-- ═══ BLOG ═══ -->
+<section id="blog">
+  <div class="lrow rev"><span class="slabel">Insights</span><span class="sline"></span></div>
+  <h2 class="stitle rev d1">Latest <em>Insights</em></h2>
+  <p class="sbody rev d2">Tips, strategies, and ideas to grow your brand in the digital world — straight from our team.</p>
+  <div class="bgrid">
+    <div class="bcard rev d1"><div class="bthumb"><div class="btovl"></div><span class="bico">📸</span></div><div class="bbody"><div class="bcat">Social Media</div><div class="btitle">How to Grow on Instagram in 2025: A Complete Brand Playbook</div><div class="bmeta"><span>5 min read</span><span>March 2025</span></div></div></div>
+    <div class="bcard rev d2"><div class="bthumb" style="background:linear-gradient(135deg,var(--ink3),rgba(172,43,18,.2))"><div class="btovl" style="background:linear-gradient(135deg,rgba(172,43,18,.5),rgba(0,0,0,.6))"></div><span class="bico">📊</span></div><div class="bbody"><div class="bcat">Digital Marketing</div><div class="btitle">Top 7 Digital Marketing Tips That Actually Drive ROI</div><div class="bmeta"><span>4 min read</span><span>Feb 2025</span></div></div></div>
+    <div class="bcard rev d3"><div class="bthumb" style="background:linear-gradient(135deg,rgba(100,20,5,.3),var(--ink3))"><div class="btovl" style="background:linear-gradient(135deg,rgba(100,20,5,.5),rgba(0,0,0,.6))"></div><span class="bico">🏠</span></div><div class="bbody"><div class="bcat">Real Estate</div><div class="btitle">Real Estate Marketing Ideas to Get 200+ Leads in 30 Days</div><div class="bmeta"><span>6 min read</span><span>Jan 2025</span></div></div></div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="clayout">
+    <div class="revl">
+      <div class="lrow"><span class="slabel">Get In Touch</span><span class="sline"></span></div>
+      <h2 class="ctline">Let's Grow<br>Your <em>Business</em><br>Together.</h2>
+      <p class="csub">Ready to transform your brand? Tell us about your business and we'll craft a strategy built just for you.</p>
+      <div class="citems">
+        <div class="ci"><div class="cicon">📞</div><div><div class="clbl">Phone</div><div class="cval">+91 8010801930</div></div></div>
+        <div class="ci"><div class="cicon">📧</div><div><div class="clbl">Email</div><div class="cval">idealaavofficial@gmail.com</div></div></div>
+        <div class="ci"><div class="cicon">📍</div><div><div class="clbl">Location</div><div class="cval">Pune, Maharashtra, India</div></div></div>
+      </div>
+    </div>
+    <div class="revr">
+      <div class="cfwrap">
+        <div class="cftit">Send Us a Message 🚀</div>
+        <div class="cf" id="cff">
+          <div class="cfrow">
+            <div class="cfg"><label>Your Name *</label><input type="text" id="cfn" placeholder="Enter your name"></div>
+            <div class="cfg"><label>Phone Number *</label><input type="tel" id="cfp" placeholder="+91 XXXXXXXXXX"></div>
+          </div>
+          <div class="cfg"><label>Email Address *</label><input type="email" id="cfe" placeholder="your@email.com"></div>
+          <div class="cfg"><label>Interested In</label>
+            <select id="cfs">
+              <option value="">Select a service</option>
+              <option>Social Media Management</option>
+              <option>Graphic Design</option>
+              <option>Paid Advertising (Meta/Google)</option>
+              <option>Video Editing &amp; Reels</option>
+              <option>Branding &amp; Identity</option>
+              <option>Custom Package</option>
+            </select>
+          </div>
+          <div class="cfg"><label>Your Message</label><textarea id="cfm" placeholder="Tell us about your business, goals, and what you're looking to achieve..."></textarea></div>
+          <button class="btn-fill" onclick="sendMsg()" style="font-size:14px;padding:18px;width:100%;border:none;">Send Message →</button>
+        </div>
+        <div class="cfsucc" id="cfsuc"><span class="ck">✅</span><h3>Message Sent!</h3><p>Thank you! We'll get back to you within 24 hours.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div>
+      <a href="#home" class="nav-logo"><div><span class="li" style="font-size:28px">idea</span><span class="ll" style="font-size:28px">लाव</span><span class="ls">Advertising</span></div></a>
+      <p class="fbdesc">Born from a spark. Built for the bold. Helping brands grow digitally across India with creative and high-impact advertising.</p>
+      <div class="fsoc"><a href="#" class="fsl">fb</a><a href="#" class="fsl">in</a><a href="#" class="fsl">yt</a><a href="#" class="fsl">ig</a></div>
+    </div>
+    <div class="fcol"><h5>Services</h5><ul><li><a href="#services">Social Media</a></li><li><a href="#services">Graphic Design</a></li><li><a href="#services">Paid Advertising</a></li><li><a href="#services">Video Editing</a></li><li><a href="#services">Branding</a></li></ul></div>
+    <div class="fcol"><h5>Company</h5><ul><li><a href="#about">About Us</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#blog">Blog</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="fcol"><h5>Contact</h5><ul><li><a href="tel:+918010801930">+91 8010801930</a></li><li><a href="mailto:idealaavofficial@gmail.com">idealaavofficial@gmail.com</a></li><li><a href="#">Pune, Maharashtra, India</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 <span>Ideallaav Advertising</span>. All rights reserved.</p>
+    <p>Made with <span>♥</span> in Pune, India</p>
+  </div>
+</footer>
+
+<script>
+
+// Reveal
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.rev,.revl,.revr').forEach(el=>ro.observe(el));
+
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+
+// Mobile menu
+function oMM(){document.getElementById('mmenu').classList.add('open');document.body.style.overflow='hidden';}
+function cMM(){document.getElementById('mmenu').classList.remove('open');document.body.style.overflow='';}
+
+// Service nav
+document.querySelectorAll('.sni').forEach((n,i)=>{
+  n.addEventListener('click',()=>{
+    document.querySelectorAll('.sni').forEach(x=>x.classList.remove('active'));
+    n.classList.add('active');
+    const c=document.querySelectorAll('.scard');
+    if(c[i])c[i].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+
+// Form
+function sendMsg(){
+  const n=document.getElementById('cfn').value.trim();
+  const p=document.getElementById('cfp').value.trim();
+  const e=document.getElementById('cfe').value.trim();
+  if(!n||!p||!e){alert('Please fill in Name, Phone and Email.');return;}
+  document.getElementById('cff').style.display='none';
+  document.getElementById('cfsuc').style.display='block';
+}
+
+// Parallax orbs
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const o1=document.querySelector('.orb1');
+  const o2=document.querySelector('.orb2');
+  if(o1)o1.style.transform=`translateY(calc(-50% + ${y*.15}px))`;
+  if(o2)o2.style.transform=`translateY(${y*.08}px)`;
+});
+
+// Theme switching
+function toggleTheme(){
+  const html=document.documentElement;
+  const currentTheme=html.getAttribute('data-theme');
+  const newTheme=currentTheme==='light'?'dark':'light';
+  html.setAttribute('data-theme',newTheme);
+  localStorage.setItem('theme',newTheme);
+}
+
+// Load saved theme
+document.addEventListener('DOMContentLoaded',()=>{
+  const savedTheme=localStorage.getItem('theme')||'dark';
+  document.documentElement.setAttribute('data-theme','dark');
+  localStorage.setItem('theme','dark');
+});
+</script>
+</body>
+</html>
